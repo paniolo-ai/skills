@@ -11,7 +11,7 @@ description: |
   human present, or for browsing with the user's everyday signed-in profile.
 license: MIT
 metadata:
-  version: 0.2.1
+  version: 0.2.2
 tags:
 - browser
 - webmcp
