@@ -1,7 +1,7 @@
 ---
 source-slug: stale-automation
-source-hash: df213cda9584521490303ea135f03c8e022b10cd75a31ff62186e97d2e03474f
-bundled: 2026-10-31
+source-hash: e9193b68c9c18ed36e5cfe60499564c563788937fe5a02be7d2069d1268bc7f9
+bundled: 2026-11-29
 title: Stale Automation
 type: concept
 tags:
@@ -9,7 +9,7 @@ tags:
 - harness-eng
 - agents
 - cli
-updated: 2026-10-27
+updated: 2026-11-29
 ---
 
 # Stale Automation
@@ -61,7 +61,7 @@ dropped.
 
 ## What Starts The Loop
 
-The CLI does not schedule itself. Manual commands, a pull-request advisory,
+The CLI does not schedule itself. Manual commands, a CI job you add,
 or an external scheduler invoking `worker` start the loop. Each invocation
 selects one configuration; an explicit workflow config is independent of the
 canonical config and its machine-local overlay. See [stale-triggers](./stale-triggers.md) for the
@@ -211,8 +211,6 @@ transition table.
 - The `stale` cargo feature gates the command and is part of
   `release-core`, so every release lane builds it. A binary without the
   feature reports `unrecognized subcommand 'stale'`.
-- `ranch-hand/.github/workflows/staleness-advisory.yml` — the read-only PR
-  advisory that runs `stale scan --dry-run` on `base..head`.
 
 Operator-facing detail lives in [stale-commands](./stale-commands.md) (verbs and flags),
 [stale-configuration](./stale-configuration.md) (`paniolo.config.json`), [stale-ledger](./stale-ledger.md) (state
