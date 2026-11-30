@@ -1,14 +1,14 @@
 ---
 source-slug: stale-configuration
-source-hash: 97b0319c5074d928bdf5b8382a7e07aa383508847dba308ac824729ec4f6a8ba
-bundled: 2026-11-01
+source-hash: 254bef4d0a22db8f9ee117e236f63dba936b5ed43a220df550dc83e54c87c91b
+bundled: 2026-11-29
 title: Stale Configuration
 type: concept
 tags:
 - staleness
 - harness-eng
 - configuration
-updated: 2026-10-27
+updated: 2026-11-29
 ---
 
 # Stale Configuration
@@ -73,7 +73,7 @@ For a private owner override:
 
 The overlay is loaded only when the selected file is canonically named
 `paniolo.config.json`. An explicit differently named file, such as
-`.github/staleness-advisory.json`, is independent and does not consume the
+`ci/staleness.json`, is independent and does not consume the
 local overlay.
 
 ---

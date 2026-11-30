@@ -1,14 +1,14 @@
 ---
 source-slug: stale-adjudication
-source-hash: 1872c95cdd82cfb6fbe7db9f2d90dbe1219354216f3d4ef6359ad3e4979b8ca8
-bundled: 2026-10-16
+source-hash: 7d464cc583c169fa1de7868d106b4448241167a8636cd5474718672f99608793
+bundled: 2026-11-29
 title: Stale Adjudication
 type: concept
 tags:
 - staleness
 - harness-eng
 - agents
-updated: 2026-09-28
+updated: 2026-11-29
 ---
 
 # Stale Adjudication
@@ -123,7 +123,7 @@ Groups apply all-or-nothing. With `autoMerge` configured, `propose` requests `gh
 
 ## CI Advisory
 
-`ranch-hand/.github/workflows/staleness-advisory.yml` runs on every pull request with `contents: read` and no secrets — fork-safe by construction. It checks out full history plus the `paniolo-wiki` repo into `.staleness/paniolo-wiki`, builds `paniolo-cli` with only the `stale` feature, then runs `paniolo stale --root . --config .github/staleness-advisory.json scan --code ranch-hand:. --wiki paniolo-wiki:.staleness/paniolo-wiki --base <base> --head <head> --dry-run`. The scan is `continue-on-error` and summarized into `$GITHUB_STEP_SUMMARY` (capped at 8192 bytes). The `staleness-report` artifact includes the scan JSON plus `staleness-meta.json` with success/failure and elapsed seconds. The summary includes watch coverage when the report contains it; a failed scan or missing report is not presented as zero candidates. The advisory can be inconclusive; it can never block a merge.
+Paniolo ships no CI workflow for staleness. A team can add its own job that runs `paniolo stale scan --dry-run` over a pull request's `--base` and `--head`, with read-only permissions and no agent credentials. Treat a failed scan or a missing report as inconclusive, never as zero candidates, and do not let the job block a merge.
 
 ---
 

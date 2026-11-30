@@ -1,7 +1,7 @@
 ---
 source-slug: stale-triggers
-source-hash: f349603b1107b8418a53302f55c94c16fc5ef907f9bb1c7016a6203dfaddca87
-bundled: 2026-10-31
+source-hash: daa5a4be011a389efc034f60ec3195b5ba0cee8495bdccb9f3747841427e47de
+bundled: 2026-11-29
 title: Stale Triggers
 type: concept
 tags:
@@ -9,7 +9,7 @@ tags:
 - harness-eng
 - automation
 - configuration
-updated: 2026-10-27
+updated: 2026-11-29
 ---
 
 # Stale Triggers
@@ -41,7 +41,7 @@ In the tracked Paniolo harness config checked 2026-10-27, `staleness.enabled` an
 | Manual advisory | Operator supplies `base` and `head` | `scan --dry-run` | No | None; JSON report only |
 | Manual detection | Operator supplies `base` and `head` | `scan` | No | Ledger allegations and retrieval runs |
 | Agent-observed filing | Working agent encounters contrary evidence during its own task and explicit config permits filing | `flag` | No new agent | One deduplicated `A-` report; no verification or repair |
-| Pull-request advisory | CI receives a PR event | `scan --dry-run` | No | CI summary and artifact only |
+| Pull-request advisory | A CI job you add receives a PR event | `scan --dry-run` | No | Only what that job publishes |
 | Manual adjudication | Operator elects to process the queue | `run` | Yes | Ledger observations, transitions, and bundles |
 | Proposal publication | Operator elects to publish accepted fixes | `propose` | No | Worktree, branch, push, PR, proposal record |
 | Proposal reconciliation | Operator or worker checks GitHub | `merge-sync` | No | Ledger transitions after GitHub reads |
@@ -68,7 +68,7 @@ Every invocation has one effective configuration:
 4. A differently named explicit config is independent. It does not inherit the canonical config or its local overlay.
 5. Command flags override configured roles and budgets for that invocation.
 
-A workflow using `--config .github/staleness-advisory.json` therefore has its own enablement and scope. Changing the root config does not change that workflow unless the workflow is updated to use it.
+A workflow using `--config ci/staleness.json` therefore has its own enablement and scope. Changing the root config does not change that workflow unless the workflow is updated to use it.
 
 ---
 
@@ -90,9 +90,9 @@ Inspection and explicit maintenance remain available while automation is off: `l
 
 ## Pull-Request Advisory
 
-The Ranch Hand `staleness-advisory` workflow runs on each pull request. It scans `base..head` with `--dry-run`, publishes a bounded summary and watch coverage, and uploads `staleness-report` with scan outcome and elapsed time. It distinguishes a failed scan or missing report from zero candidates. It has read-only repository permissions, no agent credentials, and cannot block a merge.
+Paniolo ships no workflow for this. A team that wants one adds a CI job that runs `paniolo stale scan --dry-run` over the pull request's `--base` and `--head`. Give it read-only repository permissions and no agent credentials, report a failed scan or missing report as a failure rather than as zero candidates, and do not let it block a merge.
 
-The workflow passes `.github/staleness-advisory.json`. That file currently enables its advisory independently of the harness root configuration. Teams that want no shared staleness signal must disable or remove that workflow policy as well as disabling the canonical config.
+A job that passes its own `--config` file has its own enablement. Disabling the canonical config does not disable that job.
 
 ---
 
@@ -158,7 +158,7 @@ No one switch replaces the others. Disabling auto-merge does not disable proposa
 ### Pull-Request Advisory Only
 
 - Keep canonical automation disabled.
-- Enable the dedicated read-only PR advisory config.
+- Add a read-only CI job with its own config.
 - Do not schedule `worker`; the advisory creates no ledger work.
 
 ### Fully Autonomous
