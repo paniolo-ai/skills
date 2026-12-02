@@ -1,17 +1,17 @@
 ---
 name: paniolo-shared-browser
 description: |
-  Open a Chrome window that a human and an AI agent can both control, then
-  navigate and edit any website through the `browser_*` tools on the Paniolo
-  MCP server. Call WebMCP tools when a page exposes them. Use for requests such as "open this site in a
-  browser we both control", "open a shared browser", or when the user asks to
-  open a browser the agent can see, needs the agent to act on a page the user
-  is looking at, or needs WebMCP tools (document.modelContext) enabled for
-  testing. Do NOT use for headless or unattended browser automation with no
-  human present, or for browsing with the user's everyday signed-in profile.
+  Inspect and control the shared browser launched by `paniolo browser`, or
+  open a Chrome window that a human and an AI agent can both control. Use
+  when the user mentions "Paniolo browser", asks what URL or page is open
+  in it, asks to inspect its console, or wants to navigate, fill forms, or
+  edit a website in that shared session. Supports Paniolo `browser_*` MCP
+  tools and `paniolo browser` CLI fallbacks, plus WebMCP tools when a page
+  exposes them. Do NOT use for headless or unattended browser automation
+  with no human present, or for the user's everyday signed-in profile.
 license: MIT
 metadata:
-  version: 0.2.2
+  version: 0.2.3
 tags:
 - browser
 - webmcp
