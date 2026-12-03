@@ -1,7 +1,7 @@
 ---
 source-slug: paniolo-config-resolution
-source-hash: 11d8f7cf9f51adf89d9f1e33336dabe4ca68d0c807fd8f07c1ff6c5399bfa8fb
-bundled: 2026-11-11
+source-hash: 6a1247c686bab7ca1a11a4b41bdb997896ef055fa2e457248661249bfd4f3541
+bundled: 2026-12-02
 title: Paniolo Config Resolution
 type: concept
 tags:
