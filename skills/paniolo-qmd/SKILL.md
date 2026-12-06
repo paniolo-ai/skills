@@ -4,7 +4,7 @@ description: |
   Find relevant skills, docs, and repo-specific guidance with the Paniolo qmd workspace search. Use before task-shaped work, when qmd results mention a repo-local skill, or when maintaining the qmd index. Do not use for editing qmd implementation code; use script, TypeScript, or test guidance for that.
 license: MIT
 metadata:
-  version: 0.5.17
+  version: 0.5.18
 tags:
 - qmd
 user-invocable: true
@@ -36,7 +36,8 @@ Each platform keeps its own SQLite index on native local disk so Windows and WSL
 ### Noninteractive pnpm Prompt
 
 If `pnpm run qmd -- search ...` stops before Paniolo starts with
-`ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`, check that the installed local
+`ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`, or Corepack attempts a pnpm
+download and fails with `ENOTFOUND`, check that the installed local
 Paniolo shim exists and run it directly from the harness root:
 
 ```powershell
@@ -52,12 +53,24 @@ qmd was unavailable.
 
 ### Sandbox Access To The Native Index
 
-If qmd reports `Access is denied` while inspecting a `workspace.sqlite` file
-under the platform's local state directory, the sandbox may be blocking that
-directory. Retry the same qmd command with the environment's approved
-filesystem access. Use the harness launcher or the installed local shim from
-above; do not relocate, copy, delete, or rebuild the index to evade the
-permission boundary.
+Check the execution environment before treating an empty index or missing
+model as a fresh installation. A sandbox can deny access or redirect the
+platform's state/cache directories. Codex on Windows has been observed to
+replace `LOCALAPPDATA` with a per-command path containing `#!sandbox.`;
+successive commands can then see different empty indexes and model caches.
+
+If qmd reports `Access is denied`, unexpectedly has no indexed collections,
+or tries downloading models that the host already caches, run
+`qmd status --json` and `qmd doctor --json` with approved host access.
+Compare the resolved index path, collection counts, and model-cache results
+before running `reindex` or diagnosing corruption. A DNS failure downloading
+a model or pnpm inside a sandbox does not prove a host network outage.
+
+Use the harness launcher or installed local shim with the environment's
+approved access. Follow repository-specific Codex command rules when present.
+Do not override environment paths, relocate, copy, delete, or rebuild the
+index to evade the permission boundary. Do not grant an entire shell or
+package manager unrestricted access to make QMD work.
 
 For `reindex`, wait for both indexing and embedding to finish, then run a
 targeted `qmd search` to verify the changed document is retrievable. If access
