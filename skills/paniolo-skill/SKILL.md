@@ -4,7 +4,7 @@ description: |
   How to write, update, split, or review SKILL.md files. Use when creating a new skill, updating an existing one, or auditing for quality and conventions.
 license: MIT
 metadata:
-  version: 0.1.2
+  version: 0.1.3
 tags:
 - skills
 - authoring
@@ -20,7 +20,7 @@ references: []
 
 - Creating a new `SKILL.md` under `.agents/skills/`.
 - Updating an existing skill after learning new patterns.
-- Deciding whether content belongs in a skill, a doc, or a workflow.
+- Deciding whether content belongs in a skill or a doc.
 - Reviewing or auditing a skill for quality and convention compliance.
 
 ---
@@ -45,7 +45,7 @@ references: []
 
 | Content type                              | Where it lives                       |
 | ----------------------------------------- | ------------------------------------ |
-| Step-by-step task workflow                | `.agents/workflows/<name>.md`        |
+| Step-by-step task procedure               | `.agents/skills/<name>/SKILL.md`     |
 | Full pattern reference with many examples | a wiki page, bundled as `references/`|
 | Quick lookup table / rule summary         | wiki authoring leaf or repo `docs/`  |
 | "Use this when X, do Y, see Z"            | `SKILL.md`                           |
@@ -87,7 +87,7 @@ description: <one sentence — what this covers and when to use it>
 
 ## References
 
-<links to docs/, workflows, and related skills>
+<links to docs/ and related skills>
 
 ## Do Not
 
@@ -183,7 +183,6 @@ genuinely reusable alone. `skill-link-style` (configurable via `linkStyle` in
 - Side effect disclosure check: `paniolo scan` (`skill-side-effect-disclosure` rule)
 - Destructive confirmation check: `paniolo scan` (`skill-destructive-verb-confirmation` rule)
 - Link checks: `paniolo scan` (`skill-link-style`, `skill-link-integrity` rules)
-- Workflows: [`.agents/workflows/`](/.agents/workflows/)
 
 ## Do Not
 
@@ -191,6 +190,7 @@ genuinely reusable alone. `skill-link-style` (configurable via `linkStyle` in
 - Do not exceed 500 lines — the CI check will fail (`skill-line-count`).
 - Do not exceed 1,536 characters in frontmatter description — Claude Code silently truncates it.
 - Do not omit negative boundaries — always specify when NOT to use the skill.
+- Do not add `.agents/workflows/` playbooks. Antigravity deprecated workflows in favor of skills, which it exposes as `/<name>` slash commands.
 - Do not perform unconfirmed destructive actions (deletes, overwrites, drops) without a dry-run or two-step cue.
 - Do not duplicate content between a skill and a doc — the doc is canonical.
 - For Paniolo work, do not add Python validation when the Rust CLI covers the check.
