@@ -4,7 +4,7 @@ description: |
   Find relevant skills, docs, and repo-specific guidance with the Paniolo qmd workspace search. Use before task-shaped work, when qmd results mention a repo-local skill, or when maintaining the qmd index. Do not use for editing qmd implementation code; use script, TypeScript, or test guidance for that.
 license: MIT
 metadata:
-  version: 0.5.18
+  version: 0.5.19
 tags:
 - qmd
 user-invocable: true
@@ -130,6 +130,25 @@ from the load — the difference that matters on a CPU-only machine) and
 Note that `--explain`, `--no-rerank`, and `-C` force the in-process path,
 because the warm sidecar serves one fixed pipeline and cannot vary it per
 caller. The command says so on stderr when it happens.
+
+### Disable reranking in the harness config
+
+On slower hardware, set `qmd.models.rerank` to `false` in `paniolo.config.json`
+to skip reranking for hybrid queries. Merge this into the existing `qmd` section.
+
+```json
+{
+  "qmd": {
+    "models": {
+      "rerank": false
+    }
+  }
+}
+```
+
+`query` still combines keyword and vector results. If the warm sidecar is
+running, apply the change with `paniolo qmd serve --restart`. Existing embeddings
+can be reused.
 
 ## Author the query yourself — don't lean on expansion
 
