@@ -445,7 +445,7 @@
       "name": "paniolo-shared-browser",
       "description": "Inspect and control the shared browser launched by `paniolo browser`, or\nopen a Chrome window that a human and an AI agent can both control. Use\nwhen the user mentions \"Paniolo browser\", asks what URL or page is open\nin it, asks to inspect its console, or wants to navigate, fill forms, or\nedit a website in that shared session. Supports Paniolo `browser_*` MCP\ntools and `paniolo browser` CLI fallbacks, plus WebMCP tools when a page\nexposes them. Do NOT use for headless or unattended browser automation\nwith no human present, or for the user's everyday signed-in profile.",
       "license": "MIT",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "tags": [
         "browser",
         "webmcp",
