@@ -1,7 +1,7 @@
 ---
 source-slug: shared-browser-setup
-source-hash: 345a592815bec88e8b0062d06416f2cdb00d42be9bf2ccb395c0c4f4969477a4
-bundled: 2026-12-01
+source-hash: d8784a4ad2780622c4db6949236c37d53541e7aaf7e2137173960853b1df6bd5
+bundled: 2026-12-25
 title: Shared Browser Setup
 type: concept
 tags:
@@ -10,7 +10,7 @@ tags:
 - webmcp
 - agents
 - setup
-updated: 2026-12-01
+updated: 2026-12-25
 ---
 
 # Shared Browser Setup
@@ -112,20 +112,30 @@ If the Paniolo MCP server is missing or has crashed, use the CLI commands instea
 
 In a sandboxed agent host (observed in Antigravity), `paniolo browser tabs` run inside the sandbox fails with `Refusing to attach to 127.0.0.1:9222: it is not the dedicated Paniolo instance`. The same command run outside the sandbox succeeds. Run `paniolo browser` commands outside the sandbox. This is a host-specific observation, not a Paniolo bug; the root cause is unconfirmed.
 
-## Why the write tools ask
+## Why the tools ask
 
-`browser_eval`, `browser_navigate`, `browser_click`, `browser_fill`,
-`browser_type` and `browser_webmcp_call` refuse on any origin that is not
-loopback, `file:` or `about:`, returning `confirmation_required` and naming the
-origin. Retry with `confirm: true` once the human agrees.
+From `@paniolo/cli` 0.5.132, every tool that reads or controls a page asks the
+human in a dialog on their desktop, unless the page is loopback, `file:` or
+`about:`. That includes `browser_console`, `browser_screenshot`,
+`browser_wait_for` and `browser_webmcp_list`. Only `browser_tabs` never asks; it
+hides the query and fragment of real addresses.
+
+The dialog waits 45 seconds. A yes covers one site (scheme, host and port) for
+an hour, or until the browser closes. A no is remembered for five minutes.
+`browser_navigate` can ask twice, once for the current site and once for the
+destination. On Linux the dialog needs `zenity`.
+
+Earlier releases asked only for writes and accepted `confirm: true`, so an agent
+could approve itself. The MCP tools no longer list that argument, and the CLI's
+`--confirm` flag has no effect. Update an older CLI.
 
 This exists because the port is session-equivalent access, so "evaluate this
 expression" against a signed-in production tab is a different act from the same
-expression against a dev server. Loopback is ungated on purpose: a flag
-everyone always passes has stopped being a gate.
+expression against a dev server. Loopback is ungated on purpose:
+asking on every dev-server call would train people to click through.
 
-Reads — `browser_tabs`, `browser_console`, `browser_screenshot`,
-`browser_webmcp_list` — are never gated.
+This guards Paniolo's own tools. It is not a sandbox: another program running as
+the same user can still reach the debug port.
 
 ## What this replaced
 

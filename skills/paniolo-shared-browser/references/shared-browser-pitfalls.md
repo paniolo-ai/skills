@@ -1,7 +1,7 @@
 ---
 source-slug: shared-browser-pitfalls
-source-hash: 63792b8070c45153a9ee69d04b42e56af1c8f43ce6c62eaaf5916c99579db02f
-bundled: 2026-10-17
+source-hash: 3a9abbd6df3f8e2422080436801d3c8a4e326957a35c2f1cd52cb7255e538e38
+bundled: 2026-12-25
 title: Shared Browser Pitfalls
 type: concept
 tags:
@@ -9,7 +9,7 @@ tags:
 - cdp
 - webmcp
 - debugging
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 # Shared Browser Pitfalls
@@ -64,9 +64,19 @@ On Windows, a browser started by a cold launch outlives the command and inherits
 
 Chrome HTML-escapes titles in its `/json` payload but not over CDP, so the same tab once read as `Knowledge &amp; Harness` from a tab listing and `Knowledge & Harness` from `document.title`. An agent matching a title exactly would miss. Decoded from 0.5.76; compare on URL when in doubt.
 
-## A write tool refuses
+## A tool returns `confirmation_required`
 
-`confirmation_required` is the gate working, not a bug. The tool names the origin. Show the human what you are about to do, get their yes, then retry with `confirm: true`. Loopback, `file:` and `about:` are ungated on purpose, so a refusal always means a real origin is involved.
+This is the approval gate working, not a bug. The human answers a dialog on their desktop, and no argument can answer it for them. The message says which case applies:
+
+| Message | What to do |
+| --- | --- |
+| The user refused access | Stop and ask them how to proceed. The refusal is remembered for five minutes. |
+| Nobody answered the on-screen request | Tell them a Paniolo Browser dialog will appear, then retry when they are at the desktop. |
+| No dialog could be shown | Run outside the sandbox, on the user's desktop. On Linux, install `zenity`. |
+| The tab kept moving to other sites | Ask which page to use. |
+| The page address could not be read | Check the tab with `browser_tabs`, or open the page again. |
+
+If the message asks for `confirm: true`, the CLI is older than 0.5.132. Update it.
 
 ## A fill looks applied but is not
 
