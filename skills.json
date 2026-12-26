@@ -382,6 +382,22 @@
       ]
     },
     {
+      "name": "paniolo-rust-test",
+      "description": "Write, edit, run, and review Rust unit tests, integration tests, and doctests. Use for regression coverage, choosing a test boundary, or improving Rust test assertions and fixtures. Do NOT use for benchmarking, debugging build failures, or changing test-runner configuration.",
+      "license": "MIT",
+      "version": "0.1.0",
+      "tags": [
+        "rust",
+        "testing"
+      ],
+      "sourceSkill": "rust-test",
+      "homepage": "https://github.com/paniolo-ai/skills/tree/main/skills/paniolo-rust-test",
+      "references": [
+        "high-value-tests",
+        "rust-test-aaa-pattern"
+      ]
+    },
+    {
       "name": "paniolo-safety-and-git",
       "description": "Repository-wide safety guardrails for command execution, environment management, git usage, database migrations, and honest completion reporting. Use before running deploys or migrations, before git write operations, and before reporting a task complete. Do NOT use for code-authoring conventions — load the language skill instead.",
       "license": "MIT",
