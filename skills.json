@@ -283,7 +283,7 @@
       "name": "paniolo-playwright-test",
       "description": "Playwright E2E test conventions for this project — AAA pattern, translation-aware selectors, hydration waits, mock auth, staging DB sessions, two-user flows, debugging, and CI setup. Use when authoring or editing any Playwright spec, test helper, or E2E configuration. Do NOT use for unit tests or hook tests — load paniolo-vitest-test instead.",
       "license": "MIT",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "tags": [
         "playwright",
         "testing"
@@ -291,6 +291,7 @@
       "sourceSkill": "playwright-test",
       "homepage": "https://github.com/paniolo-ai/skills/tree/main/skills/paniolo-playwright-test",
       "references": [
+        "high-value-tests",
         "playwright-aaa-pattern",
         "playwright-debugging",
         "playwright-e2e-fixture-contract-validation",
@@ -547,7 +548,7 @@
       "name": "paniolo-vitest-test",
       "description": "Vitest unit test authoring — setup, mocking, API handler testing, and common pitfalls for non-hook code. Use when the user asks to add, update, fix, or review unit tests for utilities, components, API handlers, or scripts. Do NOT use for React hook tests — load vitest-test-hook-best-practices instead.",
       "license": "MIT",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "tags": [
         "vitest",
         "testing"
@@ -555,6 +556,7 @@
       "sourceSkill": "vitest-test",
       "homepage": "https://github.com/paniolo-ai/skills/tree/main/skills/paniolo-vitest-test",
       "references": [
+        "high-value-tests",
         "vitest-colocate-make-fixtures",
         "vitest-extract-helpers-only-after-repetition",
         "vitest-forcecast-vs-make-fixtures",

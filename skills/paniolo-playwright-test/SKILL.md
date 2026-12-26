@@ -4,12 +4,13 @@ description: |
   Playwright E2E test conventions for this project — AAA pattern, translation-aware selectors, hydration waits, mock auth, staging DB sessions, two-user flows, debugging, and CI setup. Use when authoring or editing any Playwright spec, test helper, or E2E configuration. Do NOT use for unit tests or hook tests — load paniolo-vitest-test instead.
 license: MIT
 metadata:
-  version: 0.1.4
+  version: 0.1.5
 tags:
 - playwright
 - testing
 user-invocable: true
 references:
+- references/high-value-tests.md
 - references/playwright-aaa-pattern.md
 - references/playwright-debugging.md
 - references/playwright-e2e-fixture-contract-validation.md
@@ -37,6 +38,7 @@ references:
 ## Preconditions
 
 - Read the spec file before editing.
+- Use [Writing High-Value Tests](references/high-value-tests.md) to identify the failure that requires a browser or an end-to-end boundary.
 - Check rules for repo-wide constraints.
 
 ## Defaults (proceed without asking)

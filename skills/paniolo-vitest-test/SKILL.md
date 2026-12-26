@@ -4,11 +4,12 @@ description: |
   Vitest unit test authoring — setup, mocking, API handler testing, and common pitfalls for non-hook code. Use when the user asks to add, update, fix, or review unit tests for utilities, components, API handlers, or scripts. Do NOT use for React hook tests — load vitest-test-hook-best-practices instead.
 license: MIT
 metadata:
-  version: 0.1.1
+  version: 0.1.2
 tags:
 - vitest
 - testing
 references:
+- references/high-value-tests.md
 - references/vitest-colocate-make-fixtures.md
 - references/vitest-extract-helpers-only-after-repetition.md
 - references/vitest-forcecast-vs-make-fixtures.md
@@ -40,6 +41,7 @@ references:
 **Preconditions:**
 
 - Read the source file and existing tests at the nearest behavior boundary.
+- Use [Writing High-Value Tests](references/high-value-tests.md) to choose a distinct contract, a plausible failure, and an independent expectation.
 - Apply [vitest-testing-when-to-write](references/vitest-testing-when-to-write.md) before creating a test file.
 - Check rules for repo-wide constraints.
 - Load `paniolo-code-comment` when you add named helpers or local guards.

@@ -1,14 +1,14 @@
 ---
 source-slug: vitest-testing-when-to-write
-source-hash: b0908bff2943c4cf06b6bfbcdef124702d7214118500e121c34a23be35d50f8c
-bundled: 2026-11-11
+source-hash: a97e80de38fa81e87a3c09af3300743a47c17f93de395592b0baa110563e7365
+bundled: 2026-12-26
 title: When to Write a Test (and When NOT to)
 type: concept
 tags:
 - authoring
 - vitest
 - testing
-updated: 2026-07-12
+updated: 2026-12-26
 ---
 
 # When to Write a Test (and When NOT to)
@@ -28,7 +28,7 @@ Prefer an existing feature- or behavior-level test when it can protect the contr
 
 **When NOT to write a test:**
 
-- **Trivial getters / pure config objects** — a function that returns a constant or reads a single field provides no falsifiable behavior worth asserting.
+- **Trivial getters and config objects** — skip mechanical forwarders. Test a selected default or field mapping through the consuming behavior when choosing the wrong value would matter.
 - **Constants-only modules** — do not add colocated `*.test.ts` for files that only export named constants (for example `*-constants.ts`, `shared-constants.ts`). There is no behavior to exercise; consumers and integration tests already depend on those values. Import the constants in real specs instead of asserting `MAX_ATTEMPTS === 2`.
 - **Generated or vendored code** — files under `generated/` or third-party wrappers you don't own.
 - **Test-util helpers themselves** — helpers like `asApiResponse` or `makeCtx` are infrastructure, not behavior; they don't need their own specs.
