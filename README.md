@@ -8,6 +8,8 @@ product skills (`paniolo-scan`, `paniolo-scan-remediate`, `paniolo-config-init`,
 
 [![Install with skills.sh](https://skills.sh/b/paniolo-ai/skills)](https://skills.sh/paniolo-ai/skills)
 
+If you're starting with `paniolo-scan`, [walk through a coding-agent audit for Codex and Claude Code](https://paniolo.ai/docs/audit-coding-agent-setup) to see a finding, apply a fix, and re-run the scan.
+
 ## `skills/` is generated — do not edit it
 
 Every `SKILL.md` and every file under `references/` is compiled output. The
